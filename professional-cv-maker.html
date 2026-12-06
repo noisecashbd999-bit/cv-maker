@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Professional CV Maker — সিভি, বায়োডাটা ও দরখাস্ত মেকার</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+      :root{
+        --bg:#eef1f4; --panel:#ffffff; --panel-2:#f6f8fa;
+        --ink:#16222e; --ink-soft:#43536a; --muted:#71808f; --line:#d8dfe6;
+        --brand:#0e4d64; --brand-ink:#ffffff; --brand-soft:#e2eef2;
+        --danger:#b3261e; --radius:10px;
+        --shadow:0 1px 3px rgba(16,34,46,.10),0 8px 28px rgba(16,34,46,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10161c; --panel:#1a232c; --panel-2:#212d38;
+          --ink:#e8eef3; --ink-soft:#b7c4d0; --muted:#8b9aa8; --line:#33414f;
+          --brand:#2e7d9b; --brand-soft:#17333f;
+          --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{ font-family:"Hind Siliguri",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      button{ font-family:inherit; cursor:pointer; }
+
+      header.topbar{ background:var(--panel); border-bottom:1px solid var(--line); padding:18px 20px 14px; }
+      .topbar-inner{ max-width:1440px; margin:0 auto; }
+      h1.app-title{ margin:0; font-size:clamp(21px,3.4vw,29px); font-weight:700; line-height:1.25; }
+      h1.app-title .en{ color:var(--brand); }
+      p.app-sub{ margin:4px 0 0; color:var(--ink-soft); font-size:15px; max-width:72ch; }
+
+      /* ---------- Mode tabs ---------- */
+      .modebar{ background:var(--panel); border-bottom:1px solid var(--line); }
+      .modebar-inner{ max-width:1440px; margin:0 auto; padding:12px 20px 0; display:flex; gap:8px; flex-wrap:wrap; }
+      .mode-tab{
+        border:1.5px solid var(--line); border-bottom:none; background:var(--panel-2); color:var(--ink-soft);
+        border-radius:10px 10px 0 0; padding:11px 22px; font-size:16.5px; font-weight:700; min-height:48px;
+      }
+      .mode-tab small{ display:block; font-size:12px; font-weight:500; color:var(--muted); }
+      .mode-tab.active{ background:var(--bg); color:var(--brand); border-color:var(--brand); box-shadow:inset 0 3px 0 var(--brand); }
+      @media (prefers-color-scheme: dark){ .mode-tab.active{ color:#9fd3e6; } .mode-tab.active small{ color:#9fd3e6; } }
+      @media (max-width:640px){ .mode-tab{ flex:1; padding:10px 8px; font-size:15px; } }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar{ position:sticky; top:0; z-index:40; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:0 2px 10px rgba(16,34,46,.06); }
+      .toolbar-inner{ max-width:1440px; margin:0 auto; padding:10px 20px; display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; }
+      .tool-group{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .tool-label{ font-size:13px; font-weight:600; color:var(--muted); }
+      .tpl-btn{ border:1.5px solid var(--line); background:var(--panel-2); color:var(--ink); border-radius:8px; padding:6px 14px; font-size:14px; font-weight:600; min-height:38px; }
+      .tpl-btn.active{ border-color:var(--brand); background:var(--brand-soft); color:var(--brand); }
+      @media (prefers-color-scheme: dark){ .tpl-btn.active{ color:#9fd3e6; } }
+      .swatch{ width:34px; height:34px; border-radius:50%; border:2px solid transparent; outline:2px solid transparent; outline-offset:2px; padding:0; min-height:34px; }
+      .swatch.active{ outline-color:var(--ink); }
+      .toolbar .spacer{ flex:1; }
+      .btn{ border-radius:8px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--ink); padding:7px 16px; font-size:14.5px; font-weight:600; min-height:40px; }
+      .btn:hover{ border-color:var(--muted); }
+      .btn-primary{ background:var(--brand); border-color:var(--brand); color:var(--brand-ink); padding:7px 20px; }
+      .btn-primary:hover{ filter:brightness(1.1); border-color:var(--brand); }
+      .btn-danger{ color:var(--danger); }
+
+      .mobile-tabs{ display:none; }
+      @media (max-width:900px){
+        .mobile-tabs{ display:flex; gap:8px; padding:10px 16px 0; max-width:1440px; margin:0 auto; }
+        .mobile-tabs button{ flex:1; border-radius:8px 8px 0 0; border:1.5px solid var(--line); border-bottom:none; background:var(--panel-2); color:var(--ink-soft); font-size:15px; font-weight:600; padding:9px; min-height:44px; }
+        .mobile-tabs button.active{ background:var(--panel); color:var(--brand); }
+      }
+
+      .layout{ max-width:1440px; margin:0 auto; padding:18px 20px 40px; display:grid; grid-template-columns:minmax(360px,480px) 1fr; gap:22px; align-items:start; }
+      @media (max-width:900px){
+        .layout{ grid-template-columns:1fr; padding:0 0 32px; gap:0; }
+        .layout .col-form,.layout .col-preview{ display:none; padding:14px 16px 0; }
+        .layout .col-form.show,.layout .col-preview.show{ display:block; }
+        .layout .col-preview{ background:var(--panel); border-top:1px solid var(--line); margin-top:10px; padding-bottom:20px; }
+      }
+
+      .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px; }
+      .card h2{ margin:0 0 4px; font-size:17px; font-weight:700; display:flex; align-items:center; gap:9px; }
+      .card h2 .num{ background:var(--brand); color:#fff; width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:13px; flex:none; }
+      .card p.hint{ margin:0 0 12px; color:var(--muted); font-size:13.5px; }
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      @media (max-width:520px){ .grid2{ grid-template-columns:1fr; } }
+      .field{ display:flex; flex-direction:column; gap:4px; margin-bottom:12px; }
+      .field.full{ grid-column:1 / -1; }
+      .field label{ font-size:13.5px; font-weight:600; color:var(--ink-soft); }
+      .field input,.field textarea,.field select{ font-family:inherit; font-size:15px; color:var(--ink); background:var(--panel-2); border:1.5px solid var(--line); border-radius:8px; padding:8px 11px; width:100%; }
+      .field textarea{ min-height:74px; resize:vertical; line-height:1.5; }
+      .field textarea.tall{ min-height:170px; }
+      .field input:focus,.field textarea:focus,.field select:focus{ outline:none; border-color:var(--brand); background:var(--panel); }
+      .photo-row{ display:flex; gap:14px; align-items:center; margin-bottom:14px; }
+      .photo-thumb{ width:74px; height:88px; border-radius:8px; border:1.5px dashed var(--line); background:var(--panel-2); display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; color:var(--muted); font-size:12px; text-align:center; padding:4px; }
+      .photo-thumb img{ width:100%; height:100%; object-fit:cover; }
+      .photo-actions{ display:flex; flex-direction:column; gap:8px; }
+      .file-btn{ display:inline-flex; align-items:center; justify-content:center; border:1.5px solid var(--brand); color:var(--brand); background:var(--brand-soft); border-radius:8px; padding:7px 14px; font-size:14px; font-weight:600; min-height:40px; cursor:pointer; }
+      @media (prefers-color-scheme: dark){ .file-btn{ color:#9fd3e6; } }
+      .link-btn{ background:none; border:none; color:var(--danger); font-size:13.5px; font-weight:600; padding:6px 4px; min-height:36px; text-align:left; }
+      .entry{ border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:12px; background:var(--panel-2); }
+      .entry-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+      .entry-head strong{ font-size:14.5px; }
+      .remove-btn{ background:none; border:1px solid var(--line); border-radius:6px; color:var(--danger); font-size:13px; font-weight:600; padding:4px 10px; min-height:36px; }
+      .add-btn{ width:100%; border:1.5px dashed var(--brand); color:var(--brand); background:transparent; border-radius:8px; padding:9px; font-size:14.5px; font-weight:600; min-height:44px; }
+      @media (prefers-color-scheme: dark){ .add-btn{ color:#9fd3e6; } }
+      .skill-row,.lang-row{ display:grid; grid-template-columns:1fr 118px 40px; gap:8px; margin-bottom:10px; align-items:end; }
+      .skill-row .field,.lang-row .field{ margin-bottom:0; }
+      .icon-btn{ background:none; border:1px solid var(--line); border-radius:6px; color:var(--danger); font-size:16px; width:40px; height:40px; min-height:40px; line-height:1; }
+
+      .preview-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:12px; }
+      .preview-head h2{ margin:0; font-size:17px; font-weight:700; }
+      .preview-head span{ color:var(--muted); font-size:13px; }
+      .paper-wrap{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+      @media (max-width:900px){ .paper-wrap{ padding:8px; box-shadow:none; border:none; background:transparent; } }
+      .scaler{ position:relative; margin:0 auto; overflow:hidden; }
+      #cvSheet{ width:794px; min-height:1123px; background:#ffffff; color:#1c2733; transform-origin:top left; position:absolute; top:0; left:0; box-shadow:0 4px 24px rgba(0,0,0,.18); font-family:"Hind Siliguri",system-ui,sans-serif; }
+      .status-line{ min-height:22px; font-size:14px; color:var(--brand); font-weight:600; margin-top:10px; }
+      @media (prefers-color-scheme: dark){ .status-line{ color:#9fd3e6; } }
+      footer.note{ max-width:1440px; margin:0 auto; padding:0 20px 34px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+
+      /* ---------- Payment gate modal ---------- */
+      .modal-overlay{ position:fixed; inset:0; z-index:100; background:rgba(9,18,25,.58); display:flex; align-items:flex-end; justify-content:center; }
+      .modal-overlay[hidden]{ display:none; }
+      .modal{ background:var(--panel); color:var(--ink); width:100%; max-width:500px; max-height:94vh; overflow-y:auto; border-radius:16px 16px 0 0; padding:20px 20px 22px; box-shadow:var(--shadow); }
+      @media (min-width:640px){ .modal-overlay{ align-items:center; padding:22px; } .modal{ border-radius:14px; } }
+      .modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+      .modal-head h2{ margin:0; font-size:19px; font-weight:700; line-height:1.35; }
+      .modal-close{ flex:none; color:var(--ink-soft); }
+      .modal-price{ color:var(--ink-soft); font-size:14.5px; margin:6px 0 4px; }
+      .modal-price strong{ color:var(--brand); font-size:17px; }
+      @media (prefers-color-scheme: dark){ .modal-price strong{ color:#9fd3e6; } }
+      .pay-steps{ list-style:none; margin:0; padding:0; }
+      .pay-steps > li{ display:flex; gap:12px; padding:14px 0 2px; border-top:1px solid var(--line); margin-top:14px; }
+      .pay-steps > li:first-child{ border-top:none; margin-top:6px; }
+      .pay-steps .num{ background:var(--brand); color:#fff; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex:none; margin-top:2px; }
+      .pay-steps li > div{ flex:1; min-width:0; }
+      .pay-steps strong{ font-size:15.5px; }
+      .pay-steps p{ margin:4px 0 10px; color:var(--ink-soft); font-size:14px; line-height:1.55; }
+      .pay-num-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0 4px; }
+      .pay-num{ font-size:22px; font-weight:700; letter-spacing:1px; background:var(--brand-soft); color:var(--brand); border-radius:8px; padding:6px 14px; }
+      @media (prefers-color-scheme: dark){ .pay-num{ color:#9fd3e6; } }
+      .pay-note{ font-size:13px; color:var(--muted); }
+      .wa-btn{ display:inline-flex; align-items:center; text-decoration:none; background:#1faa55; border-color:#1faa55; color:#fff; }
+      .wa-btn:hover{ filter:brightness(1.07); border-color:#1faa55; }
+      #payCode{ font-size:19px; letter-spacing:3px; text-align:center; font-weight:700; }
+      .pay-error{ background:#fdecea; color:#8f1d17; border:1px solid #f0c4c0; border-radius:8px; padding:9px 12px; font-size:14px; font-weight:600; margin-bottom:10px; line-height:1.5; }
+      @media (prefers-color-scheme: dark){ .pay-error{ background:#3d1714; color:#f3b8b2; border-color:#6e2a24; } }
+      .pay-verify{ width:100%; min-height:48px; font-size:15.5px; }
+
+      /* ================= CV templates ================= */
+      .cv{ --acc:#0e4d64; font-size:14.5px; line-height:1.5; }
+      .cv .ph{ color:#9aa7b4; }
+      .cv h1,.cv h2,.cv h3{ margin:0; }
+      .cv ul{ margin:4px 0 0; padding-left:17px; }
+      .cv li{ margin-bottom:2px; }
+      .cv-sec-title{ font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--acc); border-bottom:2px solid var(--acc); padding-bottom:4px; margin:20px 0 10px; }
+      .cv-item{ margin-bottom:13px; }
+      .cv-item:last-child{ margin-bottom:0; }
+      .cv-item-head{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+      .cv-item-head .role{ font-weight:700; font-size:15.5px; }
+      .cv-item-head .when{ font-size:12.5px; color:#5b6b7a; white-space:nowrap; font-weight:600; }
+      .cv-org{ color:var(--acc); font-weight:600; font-size:14px; }
+      .cv-desc{ color:#3c4a58; margin-top:2px; white-space:pre-line; }
+
+      .cv-modern{ display:flex; min-height:1123px; }
+      .cv-modern .side{ width:264px; flex:none; background:var(--acc); color:#fff; padding:34px 24px; }
+      .cv-modern .side .photo{ width:132px; height:152px; border-radius:10px; overflow:hidden; margin:0 auto 20px; border:3px solid rgba(255,255,255,.55); background:rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; text-align:center; font-size:12.5px; color:rgba(255,255,255,.85); padding:8px; }
+      .cv-modern .side .photo img{ width:100%; height:100%; object-fit:cover; }
+      .cv-modern .side h3{ font-size:12.5px; letter-spacing:2px; text-transform:uppercase; font-weight:700; border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:5px; margin:22px 0 10px; }
+      .cv-modern .side h3:first-of-type{ margin-top:0; }
+      .cv-modern .side p{ margin:0 0 7px; font-size:13.5px; line-height:1.45; word-break:break-word; }
+      .cv-modern .side .lbl{ display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; opacity:.75; }
+      .cv-modern .skill-line{ margin-bottom:9px; font-size:13.5px; }
+      .cv-modern .bar{ height:5px; background:rgba(255,255,255,.28); border-radius:3px; margin-top:3px; }
+      .cv-modern .bar i{ display:block; height:100%; background:#fff; border-radius:3px; }
+      .cv-modern .main{ flex:1; padding:38px 34px; }
+      .cv-modern .main h1{ font-size:31px; font-weight:700; line-height:1.2; color:#16222e; }
+      .cv-modern .main .title{ color:var(--acc); font-size:16.5px; font-weight:600; margin-top:3px; }
+      .cv-modern .summary{ color:#3c4a58; margin-top:12px; white-space:pre-line; }
+
+      .cv-classic{ padding:44px 52px; font-family:"Noto Serif Bengali",Georgia,serif; }
+      .cv-classic .head{ text-align:center; }
+      .cv-classic .photo{ width:108px; height:126px; object-fit:cover; border:1px solid #b9c2cb; padding:3px; background:#fff; display:block; margin:0 auto 12px; }
+      .cv-classic h1{ font-size:29px; font-weight:700; color:#16222e; letter-spacing:.4px; }
+      .cv-classic .title{ color:var(--acc); font-size:16px; font-weight:600; margin-top:2px; }
+      .cv-classic .contact-line{ margin-top:9px; font-size:13px; color:#41505e; }
+      .cv-classic .contact-line span+span::before{ content:" • "; color:#9aa7b4; }
+      .cv-classic .rule{ border:none; border-top:2.5px solid var(--acc); margin:16px 0 4px; }
+      .cv-classic .cv-sec-title{ text-align:left; border-bottom:1px solid #c8d1da; }
+      .cv-classic .summary{ color:#3c4a58; white-space:pre-line; }
+
+      .cv-minimal{ padding:42px 48px; }
+      .cv-minimal .head{ display:flex; gap:22px; align-items:center; }
+      .cv-minimal .photo{ width:104px; height:120px; object-fit:cover; border-radius:8px; flex:none; }
+      .cv-minimal .photo-ph{ width:104px; height:120px; border-radius:8px; flex:none; border:1.5px dashed #c3ced8; display:flex; align-items:center; justify-content:center; color:#9aa7b4; font-size:12px; text-align:center; padding:6px; }
+      .cv-minimal h1{ font-size:30px; font-weight:700; color:#16222e; line-height:1.2; }
+      .cv-minimal .title{ color:var(--acc); font-weight:600; font-size:16px; }
+      .cv-minimal .contact-line{ margin-top:6px; font-size:13px; color:#5b6b7a; }
+      .cv-minimal .contact-line span+span::before{ content:"  |  "; color:#c3ced8; }
+      .cv-minimal .summary{ color:#3c4a58; margin-top:14px; white-space:pre-line; }
+      .cv-minimal .cv-sec-title{ border-bottom:none; padding-bottom:0; }
+      .cv-minimal .skill-chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:2px; }
+      .cv-minimal .chip{ border:1.5px solid var(--acc); color:var(--acc); border-radius:20px; padding:2px 12px; font-size:13px; font-weight:600; }
+      .cv-minimal .chip small{ font-weight:500; opacity:.75; }
+
+      /* ================= Biodata sheet ================= */
+      .bio{ --acc:#0e4d64; padding:46px 54px; font-size:15px; line-height:1.55; color:#22303d; position:relative; }
+      .bio h1{ text-align:center; font-size:27px; font-weight:700; color:var(--acc); letter-spacing:4px; margin:0 0 4px; }
+      .bio .bio-sub{ text-align:center; color:#5b6b7a; font-size:13px; margin-bottom:22px; }
+      .bio .photo{ position:absolute; top:46px; right:54px; width:118px; height:138px; object-fit:cover; border:1.5px solid #b9c2cb; padding:3px; background:#fff; }
+      .bio .photo-ph{ position:absolute; top:46px; right:54px; width:118px; height:138px; border:1.5px dashed #c3ced8; display:flex; align-items:center; justify-content:center; color:#9aa7b4; font-size:12.5px; text-align:center; padding:6px; }
+      .bio-sec{ font-size:15.5px; font-weight:700; color:#fff; background:var(--acc); padding:5px 12px; border-radius:4px; margin:22px 0 12px; }
+      .bio-sec:first-of-type{ margin-top:6px; }
+      .bio-rows{ max-width:520px; }
+      .bio-row{ display:flex; gap:6px; margin-bottom:6px; }
+      .bio-row .k{ width:168px; flex:none; font-weight:600; color:#33424f; }
+      .bio-row .sep{ flex:none; }
+      .bio-row .v{ flex:1; }
+      .bio-row .v.phv{ color:#9aa7b4; }
+      table.bio-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+      table.bio-table th,table.bio-table td{ border:1px solid #aeb9c4; padding:6px 9px; text-align:left; vertical-align:top; }
+      table.bio-table th{ background:#eef3f6; font-weight:700; color:#22303d; }
+      .bio-decl{ margin-top:20px; color:#33424f; white-space:pre-line; }
+      .bio-sign{ margin-top:56px; display:flex; justify-content:flex-end; }
+      .bio-sign .box{ text-align:center; min-width:200px; }
+      .bio-sign .line{ border-top:1.5px solid #33424f; padding-top:5px; font-weight:600; }
+      .bio-sign .nm{ margin-top:2px; }
+
+      /* ================= Application letter sheet ================= */
+      .letter{ padding:56px 64px; font-size:16px; line-height:1.75; color:#1e2a36; font-family:"Noto Serif Bengali",Georgia,serif; }
+      .letter .date-line{ margin-bottom:18px; }
+      .letter p{ margin:0 0 6px; }
+      .letter .to-block p{ margin:0; line-height:1.6; }
+      .letter .subject{ font-weight:700; margin:16px 0 14px; }
+      .letter .subject u{ text-underline-offset:3px; }
+      .letter .body p{ margin:0 0 12px; text-align:justify; white-space:pre-line; }
+      .letter .closing{ margin-top:26px; }
+      .letter .sign-space{ height:52px; }
+      .letter .applicant p{ margin:0; line-height:1.6; }
+      .letter .ph{ color:#9aa7b4; }
+
+      @media print{
+        body *{ visibility:hidden; }
+        #cvSheet, #cvSheet *{ visibility:visible; }
+        #cvSheet{ position:absolute; top:0; left:0; transform:none !important; box-shadow:none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <h1>ডকুমেন্ট মেকার <span class="en">— CV • বায়োডাটা • দরখাস্ত</span></h1>
+        <p class="app-sub">উপর থেকে যেটা বানাতে চান সেটা বেছে নিন, বাম দিকে তথ্য লিখুন — ডান দিকে ডকুমেন্ট সাথে সাথে তৈরি হতে থাকবে। শেষে PDF ডাউনলোড করে সরাসরি ব্যবহার করুন।</p>
+      </div>
+    </header>
+
+    <nav class="modebar">
+      <div class="modebar-inner">
+        <button type="button" class="mode-tab active" data-mode="cv">প্রফেশনাল CV<small>চাকরির সিভি</small></button>
+        <button type="button" class="mode-tab" data-mode="bio">বায়োডাটা<small>চাকরি ও অফিসিয়াল কাজে</small></button>
+        <button type="button" class="mode-tab" data-mode="app">দরখাস্ত<small>আবেদনপত্র / Application</small></button>
+      </div>
+    </nav>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="tool-group" id="designGroup">
+          <span class="tool-label">ডিজাইন:</span>
+          <button type="button" class="tpl-btn active" data-tpl="modern">মডার্ন</button>
+          <button type="button" class="tpl-btn" data-tpl="classic">ক্লাসিক</button>
+          <button type="button" class="tpl-btn" data-tpl="minimal">মিনিমাল</button>
+        </div>
+        <div class="tool-group" id="colorGroup">
+          <span class="tool-label">রঙ:</span>
+          <button type="button" class="swatch active" data-color="#0e4d64" style="background:#0e4d64" aria-label="গাঢ় টিল"></button>
+          <button type="button" class="swatch" data-color="#1f3a5f" style="background:#1f3a5f" aria-label="নেভি ব্লু"></button>
+          <button type="button" class="swatch" data-color="#7f1d2e" style="background:#7f1d2e" aria-label="মেরুন"></button>
+          <button type="button" class="swatch" data-color="#166534" style="background:#166534" aria-label="সবুজ"></button>
+          <button type="button" class="swatch" data-color="#3f4756" style="background:#3f4756" aria-label="চারকোল"></button>
+        </div>
+        <div class="spacer"></div>
+        <div class="tool-group">
+          <button type="button" class="btn" id="btnSample">নমুনা তথ্য দেখুন</button>
+          <button type="button" class="btn btn-danger" id="btnClear">সব মুছুন</button>
+          <button type="button" class="btn btn-primary" id="btnPdf">PDF ডাউনলোড করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-tabs" role="tablist">
+      <button type="button" id="tabForm" class="active">✎ তথ্য দিন</button>
+      <button type="button" id="tabPreview">👁 প্রিভিউ</button>
+    </div>
+
+    <div class="layout">
+      <div class="col-form show" id="colForm">
+
+        <!-- ==================== CV FORM ==================== -->
+        <div id="formCv">
+          <section class="card">
+            <h2><span class="num">১</span> ব্যক্তিগত তথ্য</h2>
+            <p class="hint">নাম, পেশা আর যোগাযোগের তথ্য — নিয়োগকর্তা প্রথমে এগুলোই দেখেন।</p>
+            <div class="photo-row">
+              <div class="photo-thumb" id="photoThumb">ছবি নেই</div>
+              <div class="photo-actions">
+                <label class="file-btn" for="photoInput">ছবি আপলোড করুন</label>
+                <input type="file" id="photoInput" accept="image/*" hidden />
+                <button type="button" class="link-btn" id="photoRemove" hidden>ছবি সরিয়ে দিন</button>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field full"><label for="fName">পুরো নাম *</label><input id="fName" type="text" placeholder="যেমন: মোঃ আরিফুল ইসলাম" /></div>
+              <div class="field full"><label for="fTitle">পেশা / পদবী</label><input id="fTitle" type="text" placeholder="যেমন: সেলস এক্সিকিউটিভ / ওয়েব ডেভেলপার" /></div>
+              <div class="field"><label for="fEmail">ইমেইল</label><input id="fEmail" type="email" placeholder="name@example.com" /></div>
+              <div class="field"><label for="fPhone">মোবাইল নম্বর</label><input id="fPhone" type="tel" placeholder="01XXXXXXXXX" /></div>
+              <div class="field"><label for="fAddress">ঠিকানা</label><input id="fAddress" type="text" placeholder="এলাকা, জেলা" /></div>
+              <div class="field"><label for="fWeb">ওয়েবসাইট / LinkedIn</label><input id="fWeb" type="text" placeholder="linkedin.com/in/…" /></div>
+              <div class="field"><label for="fDob">জন্ম তারিখ</label><input id="fDob" type="text" placeholder="যেমন: ১২ মার্চ ১৯৯৮" /></div>
+              <div class="field"><label for="fNat">জাতীয়তা</label><input id="fNat" type="text" placeholder="বাংলাদেশি" /></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">২</span> নিজের সম্পর্কে (সারসংক্ষেপ)</h2>
+            <p class="hint">৩–৪ লাইনে আপনার অভিজ্ঞতা আর শক্তির জায়গাগুলো লিখুন।</p>
+            <div class="field" style="margin-bottom:0">
+              <textarea id="fSummary" placeholder="যেমন: ৩ বছরের অভিজ্ঞতাসম্পন্ন সেলস এক্সিকিউটিভ। গ্রাহক সম্পর্ক, টার্গেট অর্জন ও টিমওয়ার্কে দক্ষ…"></textarea>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৩</span> কাজের অভিজ্ঞতা</h2>
+            <p class="hint">সবচেয়ে সাম্প্রতিক চাকরিটা সবার উপরে রাখুন।</p>
+            <div id="expList"></div>
+            <button type="button" class="add-btn" id="addExp">+ অভিজ্ঞতা যোগ করুন</button>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৪</span> শিক্ষাগত যোগ্যতা</h2>
+            <p class="hint">সর্বশেষ ডিগ্রিটা সবার উপরে রাখুন।</p>
+            <div id="eduList"></div>
+            <button type="button" class="add-btn" id="addEdu">+ শিক্ষা যোগ করুন</button>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৫</span> দক্ষতা (Skills)</h2>
+            <p class="hint">কাজের সাথে মিল আছে এমন দক্ষতা যোগ করুন, দক্ষতার মাত্রা বেছে নিন।</p>
+            <div id="skillList"></div>
+            <button type="button" class="add-btn" id="addSkill">+ দক্ষতা যোগ করুন</button>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৬</span> ভাষা</h2>
+            <div id="langList"></div>
+            <button type="button" class="add-btn" id="addLang">+ ভাষা যোগ করুন</button>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৭</span> রেফারেন্স</h2>
+            <p class="hint">না থাকলে খালি রাখুন — সিভিতে এই অংশ আসবে না।</p>
+            <div class="grid2">
+              <div class="field"><label for="fRefName">নাম</label><input id="fRefName" type="text" placeholder="রেফারেন্সের নাম" /></div>
+              <div class="field"><label for="fRefInfo">পদবী ও যোগাযোগ</label><input id="fRefInfo" type="text" placeholder="পদবী, প্রতিষ্ঠান, ফোন" /></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== BIODATA FORM ==================== -->
+        <div id="formBio" hidden>
+          <section class="card">
+            <h2><span class="num">১</span> ব্যক্তিগত তথ্য</h2>
+            <p class="hint">বাংলাদেশে চাকরি ও অফিসিয়াল কাজে প্রচলিত বায়োডাটা ফরম্যাট অনুযায়ী সাজানো।</p>
+            <div class="photo-row">
+              <div class="photo-thumb" id="bioPhotoThumb">ছবি নেই</div>
+              <div class="photo-actions">
+                <label class="file-btn" for="bioPhotoInput">ছবি আপলোড করুন</label>
+                <input type="file" id="bioPhotoInput" accept="image/*" hidden />
+                <button type="button" class="link-btn" id="bioPhotoRemove" hidden>ছবি সরিয়ে দিন</button>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field full"><label for="bName">নাম *</label><input id="bName" type="text" placeholder="যেমন: মোঃ সাকিব হোসেন" /></div>
+              <div class="field"><label for="bDob">জন্ম তারিখ</label><input id="bDob" type="text" placeholder="যেমন: ০৫ জুন ১৯৯৯" /></div>
+              <div class="field"><label for="bAge">বয়স</label><input id="bAge" type="text" placeholder="যেমন: ২৬ বছর" /></div>
+              <div class="field"><label for="bHeight">উচ্চতা</label><input id="bHeight" type="text" placeholder="যেমন: ৫ ফুট ৭ ইঞ্চি" /></div>
+              <div class="field"><label for="bWeight">ওজন</label><input id="bWeight" type="text" placeholder="যেমন: ৬৫ কেজি" /></div>
+              <div class="field"><label for="bBlood">রক্তের গ্রুপ</label>
+                <select id="bBlood">
+                  <option value="">— বেছে নিন —</option>
+                  <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                  <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+              <div class="field"><label for="bReligion">ধর্ম</label><input id="bReligion" type="text" placeholder="যেমন: ইসলাম" /></div>
+              <div class="field"><label for="bMarital">বৈবাহিক অবস্থা</label>
+                <select id="bMarital">
+                  <option value="">— বেছে নিন —</option>
+                  <option>অবিবাহিত</option><option>বিবাহিত</option>
+                </select>
+              </div>
+              <div class="field"><label for="bNat">জাতীয়তা</label><input id="bNat" type="text" placeholder="বাংলাদেশি" /></div>
+              <div class="field"><label for="bNid">জাতীয় পরিচয়পত্র নম্বর</label><input id="bNid" type="text" placeholder="NID নম্বর" /></div>
+              <div class="field"><label for="bJob">বর্তমান পেশা</label><input id="bJob" type="text" placeholder="যেমন: হিসাবরক্ষক / ছাত্র" /></div>
+              <div class="field"><label for="bPhone">মোবাইল নম্বর</label><input id="bPhone" type="tel" placeholder="01XXXXXXXXX" /></div>
+              <div class="field"><label for="bEmail">ইমেইল</label><input id="bEmail" type="email" placeholder="name@example.com" /></div>
+              <div class="field full"><label for="bPresent">বর্তমান ঠিকানা</label><input id="bPresent" type="text" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা" /></div>
+              <div class="field full"><label for="bPermanent">স্থায়ী ঠিকানা</label><input id="bPermanent" type="text" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা" /></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">২</span> পারিবারিক তথ্য</h2>
+            <div class="grid2">
+              <div class="field"><label for="bFather">পিতার নাম</label><input id="bFather" type="text" placeholder="পিতার নাম" /></div>
+              <div class="field"><label for="bFatherJob">পিতার পেশা</label><input id="bFatherJob" type="text" placeholder="যেমন: ব্যবসায়ী" /></div>
+              <div class="field"><label for="bMother">মাতার নাম</label><input id="bMother" type="text" placeholder="মাতার নাম" /></div>
+              <div class="field"><label for="bMotherJob">মাতার পেশা</label><input id="bMotherJob" type="text" placeholder="যেমন: গৃহিণী" /></div>
+              <div class="field full"><label for="bSiblings">ভাই-বোনের বিবরণ</label><input id="bSiblings" type="text" placeholder="যেমন: ১ ভাই, ১ বোন (বোন বিবাহিত)" /></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৩</span> শিক্ষাগত যোগ্যতা</h2>
+            <p class="hint">বায়োডাটায় শিক্ষার তথ্য ছক (টেবিল) আকারে যায় — পরীক্ষা, প্রতিষ্ঠান, বোর্ড, সাল ও ফলাফল দিন।</p>
+            <div id="bioEduList"></div>
+            <button type="button" class="add-btn" id="addBioEdu">+ শিক্ষা যোগ করুন</button>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৪</span> অভিজ্ঞতা ও অন্যান্য</h2>
+            <div class="field" style="margin-bottom:0">
+              <label for="bExtra">কাজের অভিজ্ঞতা / প্রশিক্ষণ / অতিরিক্ত তথ্য</label>
+              <textarea id="bExtra" placeholder="প্রতি লাইনে একটা করে পয়েন্ট লিখুন। না থাকলে খালি রাখুন।"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== APPLICATION FORM ==================== -->
+        <div id="formApp" hidden>
+          <section class="card">
+            <h2><span class="num">১</span> দরখাস্তের ধরন</h2>
+            <p class="hint">ধরন বাছলে বিষয় আর মূল লেখার একটা তৈরি খসড়া বসে যাবে — নিজের মতো বদলে নিন।</p>
+            <div class="field" style="margin-bottom:0">
+              <label for="aType">ধরন বেছে নিন</label>
+              <select id="aType">
+                <option value="job">চাকরির আবেদন</option>
+                <option value="leave">ছুটির আবেদন</option>
+                <option value="general">সাধারণ দরখাস্ত</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">২</span> প্রাপক ও বিষয়</h2>
+            <div class="grid2">
+              <div class="field"><label for="aDate">তারিখ</label><input id="aDate" type="text" placeholder="যেমন: ০৭ ডিসেম্বর ২০২৬" /></div>
+              <div class="field"><label for="aSalutation">সম্বোধন</label>
+                <select id="aSalutation"><option>জনাব</option><option>মহোদয়</option></select>
+              </div>
+              <div class="field full"><label for="aToTitle">প্রাপকের পদবী *</label><input id="aToTitle" type="text" placeholder="যেমন: ব্যবস্থাপনা পরিচালক / প্রধান শিক্ষক" /></div>
+              <div class="field full"><label for="aToOrg">প্রতিষ্ঠানের নাম</label><input id="aToOrg" type="text" placeholder="প্রতিষ্ঠানের নাম" /></div>
+              <div class="field full"><label for="aToAddr">প্রতিষ্ঠানের ঠিকানা</label><input id="aToAddr" type="text" placeholder="এলাকা, জেলা" /></div>
+              <div class="field full"><label for="aSubject">বিষয় *</label><input id="aSubject" type="text" placeholder="দরখাস্তের বিষয়" /></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৩</span> মূল বক্তব্য</h2>
+            <p class="hint">খালি জায়গা (____) গুলো নিজের তথ্য দিয়ে পূরণ করুন। নতুন প্যারার জন্য ফাঁকা লাইন দিন।</p>
+            <div class="field" style="margin-bottom:0">
+              <textarea id="aBody" class="tall" placeholder="দরখাস্তের মূল লেখা এখানে লিখুন…"></textarea>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">৪</span> আবেদনকারীর তথ্য</h2>
+            <div class="grid2">
+              <div class="field full"><label for="aName">আপনার নাম *</label><input id="aName" type="text" placeholder="আপনার পুরো নাম" /></div>
+              <div class="field full"><label for="aAddr">আপনার ঠিকানা</label><input id="aAddr" type="text" placeholder="গ্রাম/এলাকা, উপজেলা, জেলা" /></div>
+              <div class="field"><label for="aPhone">মোবাইল নম্বর</label><input id="aPhone" type="tel" placeholder="01XXXXXXXXX" /></div>
+              <div class="field"><label for="aEmail">ইমেইল (থাকলে)</label><input id="aEmail" type="email" placeholder="name@example.com" /></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= PREVIEW ================= -->
+      <div class="col-preview" id="colPreview">
+        <div class="preview-head">
+          <h2 id="previewTitle">লাইভ প্রিভিউ — CV</h2>
+          <span>A4 সাইজ • লিখলেই আপডেট হয়</span>
+        </div>
+        <div class="paper-wrap">
+          <div class="scaler" id="scaler">
+            <div id="cvSheet"></div>
+          </div>
+        </div>
+        <div class="status-line" id="statusLine" role="status"></div>
+      </div>
+    </div>
+
+    <footer class="note">
+      টিপস: জমা দেওয়ার আগে বানান, তারিখ, ফোন নম্বর আর ইমেইল ভালো করে মিলিয়ে নিন। তথ্য শুধু এই পেজেই থাকে — পেজ বন্ধ করলে মুছে যাবে, তাই শেষ হলে PDF ডাউনলোড করে রাখুন।
+    </footer>
+
+    <!-- ================= PAYMENT GATE ================= -->
+    <div class="modal-overlay" id="payModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+        <div class="modal-head">
+          <h2 id="payTitle">PDF ডাউনলোড করতে পেমেন্ট করুন</h2>
+          <button type="button" class="icon-btn modal-close" id="payClose" aria-label="বন্ধ করুন">×</button>
+        </div>
+        <p class="modal-price">প্রতিটি ডকুমেন্টের PDF ডাউনলোডের মূল্য <strong>৩০ টাকা</strong> মাত্র।</p>
+        <ol class="pay-steps">
+          <li>
+            <span class="num">১</span>
+            <div>
+              <strong>বিকাশে ৩০ টাকা Send Money করুন</strong>
+              <div class="pay-num-row">
+                <span class="pay-num">01892773889</span>
+                <button type="button" class="btn" id="btnCopyBkash">নম্বর কপি করুন</button>
+              </div>
+              <span class="pay-note">bKash Personal নম্বর — Send Money করুন</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">২</span>
+            <div>
+              <strong>TrxID টি WhatsApp এ পাঠান</strong>
+              <p>পেমেন্টের TrxID টি নিচের WhatsApp নম্বরে পাঠান। যাচাই করে আমরা আপনাকে একটা ১২ ডিজিটের ডাউনলোড কোড দেবো।</p>
+              <a class="btn wa-btn" href="https://wa.me/8801601123633" target="_blank" rel="noopener">WhatsApp: +880 1601-123633</a>
+            </div>
+          </li>
+          <li>
+            <span class="num">৩</span>
+            <div>
+              <strong>কোড লিখে ডাউনলোড করুন</strong>
+              <p>কোডের মেয়াদ সীমিত — মেয়াদ শেষ হওয়ার আগেই ব্যবহার করুন। প্রতিটি কোড একবারই ব্যবহার করা যাবে।</p>
+              <div class="field" style="margin-bottom:8px">
+                <label for="payCode">১২ ডিজিটের কোড</label>
+                <input id="payCode" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="কোডটি এখানে লিখুন" />
+              </div>
+              <div class="pay-error" id="payError" role="alert" hidden></div>
+              <button type="button" class="btn btn-primary pay-verify" id="btnVerifyCode">যাচাই করে PDF ডাউনলোড করুন</button>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+
+        var state = {
+          mode: "cv",
+          template: "modern",
+          color: "#0e4d64",
+          photo: "",
+          bioPhoto: "",
+          exp: [ { role:"", org:"", period:"", desc:"" } ],
+          edu: [ { degree:"", inst:"", period:"", result:"" } ],
+          bioEdu: [ { exam:"", inst:"", board:"", year:"", result:"" } ],
+          skills: [ { name:"", level:"দক্ষ" } ],
+          langs: [ { name:"বাংলা", level:"মাতৃভাষা" }, { name:"ইংরেজি", level:"ভালো" } ]
+        };
+
+        var $ = function(id){ return document.getElementById(id); };
+        var sheet = $("cvSheet");
+        var scaler = $("scaler");
+
+        function esc(s){
+          return String(s == null ? "" : s)
+            .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;");
+        }
+        function val(id){ var el = $(id); return el ? el.value.trim() : ""; }
+        function ph(text, fallback){ return text ? esc(text) : '<span class="ph">' + esc(fallback) + "</span>"; }
+        function lines(text){
+          return String(text || "").split("\n").map(function(l){ return l.trim(); }).filter(Boolean);
+        }
+        function bulletDesc(text){
+          var ls = lines(text);
+          if(!ls.length) return "";
+          return "<ul>" + ls.map(function(l){
+            return "<li>" + esc(l.replace(/^[-•]\s*/, "")) + "</li>";
+          }).join("") + "</ul>";
+        }
+        function setStatus(msg){ $("statusLine").textContent = msg || ""; }
+
+        /* ================= dynamic form builders ================= */
+        function entryShell(listEl, title, idx, kind){
+          var wrap = document.createElement("div");
+          wrap.className = "entry";
+          wrap.innerHTML =
+            '<div class="entry-head"><strong>' + title + " " + (idx + 1) + '</strong>' +
+            '<button type="button" class="remove-btn">মুছুন</button></div>';
+          wrap.querySelector(".remove-btn").addEventListener("click", function(){
+            state[kind].splice(idx, 1);
+            buildForms(); render();
+          });
+          listEl.appendChild(wrap);
+          return wrap;
+        }
+        function bindInput(input, obj, key){
+          input.value = obj[key] || "";
+          input.addEventListener("input", function(){ obj[key] = input.value; render(); });
+        }
+        function mkField(parent, labelText, obj, key, placeholder, full){
+          var f = document.createElement("div");
+          f.className = "field" + (full ? " full" : "");
+          var lab = document.createElement("label"); lab.textContent = labelText;
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.placeholder = placeholder || "";
+          f.appendChild(lab); f.appendChild(inp); parent.appendChild(f);
+          bindInput(inp, obj, key);
+        }
+        function mkArea(parent, labelText, obj, key, placeholder){
+          var f = document.createElement("div");
+          f.className = "field full";
+          var lab = document.createElement("label"); lab.textContent = labelText;
+          var ta = document.createElement("textarea");
+          ta.placeholder = placeholder || ""; ta.style.minHeight = "58px";
+          f.appendChild(lab); f.appendChild(ta); parent.appendChild(f);
+          bindInput(ta, obj, key);
+        }
+
+        function buildForms(){
+          var expList = $("expList"); expList.innerHTML = "";
+          state.exp.forEach(function(e, i){
+            var wrap = entryShell(expList, "অভিজ্ঞতা", i, "exp");
+            var g = document.createElement("div"); g.className = "grid2"; wrap.appendChild(g);
+            mkField(g, "পদবী", e, "role", "যেমন: সেলস এক্সিকিউটিভ");
+            mkField(g, "প্রতিষ্ঠান", e, "org", "কোম্পানির নাম");
+            mkField(g, "সময়কাল", e, "period", "যেমন: ২০২২ — বর্তমান", true);
+            mkArea(g, "কাজের বিবরণ (প্রতি লাইনে একটা করে পয়েন্ট)", e, "desc", "প্রতি লাইনে একটা করে দায়িত্ব বা অর্জন লিখুন");
+          });
+          var eduList = $("eduList"); eduList.innerHTML = "";
+          state.edu.forEach(function(e, i){
+            var wrap = entryShell(eduList, "শিক্ষা", i, "edu");
+            var g = document.createElement("div"); g.className = "grid2"; wrap.appendChild(g);
+            mkField(g, "ডিগ্রি / পরীক্ষা", e, "degree", "যেমন: বি.কম (সম্মান)");
+            mkField(g, "প্রতিষ্ঠান", e, "inst", "বিশ্ববিদ্যালয় / কলেজ");
+            mkField(g, "সময়কাল", e, "period", "যেমন: ২০১৮ — ২০২২");
+            mkField(g, "ফলাফল", e, "result", "যেমন: CGPA 3.50 / 4.00");
+          });
+          var bioEduList = $("bioEduList"); bioEduList.innerHTML = "";
+          state.bioEdu.forEach(function(e, i){
+            var wrap = entryShell(bioEduList, "শিক্ষা", i, "bioEdu");
+            var g = document.createElement("div"); g.className = "grid2"; wrap.appendChild(g);
+            mkField(g, "পরীক্ষা", e, "exam", "যেমন: এস.এস.সি");
+            mkField(g, "প্রতিষ্ঠান", e, "inst", "স্কুল / কলেজ / বিশ্ববিদ্যালয়");
+            mkField(g, "বোর্ড / বিশ্ববিদ্যালয়", e, "board", "যেমন: ঢাকা বোর্ড");
+            mkField(g, "পাসের সাল", e, "year", "যেমন: ২০২০");
+            mkField(g, "ফলাফল", e, "result", "যেমন: GPA 5.00", true);
+          });
+          var sk = $("skillList"); sk.innerHTML = "";
+          state.skills.forEach(function(s, i){
+            var row = document.createElement("div"); row.className = "skill-row";
+            var f1 = document.createElement("div"); f1.className = "field";
+            var l1 = document.createElement("label"); l1.textContent = "দক্ষতা";
+            var i1 = document.createElement("input"); i1.type = "text"; i1.placeholder = "যেমন: MS Excel";
+            f1.appendChild(l1); f1.appendChild(i1);
+            var f2 = document.createElement("div"); f2.className = "field";
+            var l2 = document.createElement("label"); l2.textContent = "মাত্রা";
+            var sel = document.createElement("select");
+            ["বিশেষজ্ঞ","দক্ষ","মাঝারি","শিক্ষানবিশ"].forEach(function(o){
+              var op = document.createElement("option"); op.value = o; op.textContent = o; sel.appendChild(op);
+            });
+            f2.appendChild(l2); f2.appendChild(sel);
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "icon-btn"; del.textContent = "×"; del.setAttribute("aria-label","দক্ষতা মুছুন");
+            del.addEventListener("click", function(){ state.skills.splice(i,1); buildForms(); render(); });
+            row.appendChild(f1); row.appendChild(f2); row.appendChild(del);
+            sk.appendChild(row);
+            bindInput(i1, s, "name");
+            sel.value = s.level || "দক্ষ";
+            sel.addEventListener("change", function(){ s.level = sel.value; render(); });
+          });
+          var lg = $("langList"); lg.innerHTML = "";
+          state.langs.forEach(function(s, i){
+            var row = document.createElement("div"); row.className = "lang-row";
+            var f1 = document.createElement("div"); f1.className = "field";
+            var l1 = document.createElement("label"); l1.textContent = "ভাষা";
+            var i1 = document.createElement("input"); i1.type = "text"; i1.placeholder = "যেমন: বাংলা";
+            f1.appendChild(l1); f1.appendChild(i1);
+            var f2 = document.createElement("div"); f2.className = "field";
+            var l2 = document.createElement("label"); l2.textContent = "মাত্রা";
+            var sel = document.createElement("select");
+            ["মাতৃভাষা","সাবলীল","ভালো","মাঝারি","প্রাথমিক"].forEach(function(o){
+              var op = document.createElement("option"); op.value = o; op.textContent = o; sel.appendChild(op);
+            });
+            f2.appendChild(l2); f2.appendChild(sel);
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "icon-btn"; del.textContent = "×"; del.setAttribute("aria-label","ভাষা মুছুন");
+            del.addEventListener("click", function(){ state.langs.splice(i,1); buildForms(); render(); });
+            row.appendChild(f1); row.appendChild(f2); row.appendChild(del);
+            lg.appendChild(row);
+            bindInput(i1, s, "name");
+            sel.value = s.level || "ভালো";
+            sel.addEventListener("change", function(){ s.level = sel.value; render(); });
+          });
+        }
+
+        /* ================= CV ================= */
+        function cvData(){
+          return {
+            name: val("fName"), title: val("fTitle"), email: val("fEmail"),
+            phone: val("fPhone"), address: val("fAddress"), web: val("fWeb"),
+            dob: val("fDob"), nat: val("fNat"), summary: val("fSummary"),
+            refName: val("fRefName"), refInfo: val("fRefInfo"),
+            photo: state.photo,
+            exp: state.exp.filter(function(e){ return e.role || e.org || e.desc; }),
+            edu: state.edu.filter(function(e){ return e.degree || e.inst; }),
+            skills: state.skills.filter(function(s){ return s.name; }),
+            langs: state.langs.filter(function(s){ return s.name; })
+          };
+        }
+        var LEVEL_PCT = { "বিশেষজ্ঞ":100, "দক্ষ":80, "মাঝারি":55, "শিক্ষানবিশ":30 };
+
+        function contactItems(d){
+          var items = [];
+          if(d.email) items.push(["ইমেইল", d.email]);
+          if(d.phone) items.push(["ফোন", d.phone]);
+          if(d.address) items.push(["ঠিকানা", d.address]);
+          if(d.web) items.push(["ওয়েব", d.web]);
+          if(d.dob) items.push(["জন্ম তারিখ", d.dob]);
+          if(d.nat) items.push(["জাতীয়তা", d.nat]);
+          return items;
+        }
+        function expHTML(d){
+          if(!d.exp.length) return "";
+          return '<div class="cv-sec-title">কাজের অভিজ্ঞতা</div>' + d.exp.map(function(e){
+            return '<div class="cv-item"><div class="cv-item-head"><span class="role">' + esc(e.role || "পদবী") +
+              '</span><span class="when">' + esc(e.period) + '</span></div>' +
+              (e.org ? '<div class="cv-org">' + esc(e.org) + "</div>" : "") +
+              '<div class="cv-desc">' + bulletDesc(e.desc) + "</div></div>";
+          }).join("");
+        }
+        function eduHTML(d){
+          if(!d.edu.length) return "";
+          return '<div class="cv-sec-title">শিক্ষাগত যোগ্যতা</div>' + d.edu.map(function(e){
+            return '<div class="cv-item"><div class="cv-item-head"><span class="role">' + esc(e.degree || "ডিগ্রি") +
+              '</span><span class="when">' + esc(e.period) + '</span></div>' +
+              (e.inst ? '<div class="cv-org">' + esc(e.inst) + "</div>" : "") +
+              (e.result ? '<div class="cv-desc">' + esc(e.result) + "</div>" : "") + "</div>";
+          }).join("");
+        }
+        function refHTML(d){
+          if(!d.refName && !d.refInfo) return "";
+          return '<div class="cv-sec-title">রেফারেন্স</div><div class="cv-item"><span style="font-weight:700">' +
+            esc(d.refName) + '</span><div class="cv-desc">' + esc(d.refInfo) + "</div></div>";
+        }
+        function tplModern(d){
+          var c = contactItems(d);
+          var side =
+            '<div class="photo">' + (d.photo ? '<img src="' + d.photo + '" alt="ছবি" />' : "আপনার ছবি") + "</div>" +
+            (c.length ? "<h3>যোগাযোগ</h3>" + c.map(function(it){
+              return '<p><span class="lbl">' + esc(it[0]) + "</span>" + esc(it[1]) + "</p>";
+            }).join("") : "") +
+            (d.skills.length ? "<h3>দক্ষতা</h3>" + d.skills.map(function(s){
+              var p = LEVEL_PCT[s.level] || 60;
+              return '<div class="skill-line">' + esc(s.name) + '<span class="bar"><i style="width:' + p + '%"></i></span></div>';
+            }).join("") : "") +
+            (d.langs.length ? "<h3>ভাষা</h3>" + d.langs.map(function(s){
+              return "<p>" + esc(s.name) + ' — <span style="opacity:.8">' + esc(s.level) + "</span></p>";
+            }).join("") : "");
+          var main =
+            "<h1>" + ph(d.name, "আপনার নাম") + "</h1>" +
+            (d.title ? '<div class="title">' + esc(d.title) + "</div>" : "") +
+            (d.summary ? '<div class="cv-sec-title" style="margin-top:16px">নিজের সম্পর্কে</div><div class="summary">' + esc(d.summary) + "</div>" : "") +
+            expHTML(d) + eduHTML(d) + refHTML(d);
+          return '<div class="cv cv-modern" style="--acc:' + state.color + '"><div class="side">' + side +
+            '</div><div class="main">' + main + "</div></div>";
+        }
+        function tplClassic(d){
+          var parts = [d.phone, d.email, d.address, d.web].filter(Boolean).map(esc);
+          var head =
+            (d.photo ? '<img class="photo" src="' + d.photo + '" alt="ছবি" />' : "") +
+            "<h1>" + ph(d.name, "আপনার নাম") + "</h1>" +
+            (d.title ? '<div class="title">' + esc(d.title) + "</div>" : "") +
+            (parts.length ? '<div class="contact-line"><span>' + parts.join("</span><span>") + "</span></div>" : "") +
+            '<hr class="rule" />';
+          var personal = [];
+          if(d.dob) personal.push("জন্ম তারিখ: " + esc(d.dob));
+          if(d.nat) personal.push("জাতীয়তা: " + esc(d.nat));
+          var skillsBlock = d.skills.length ?
+            '<div class="cv-sec-title">দক্ষতা</div><div class="cv-desc">' +
+            d.skills.map(function(s){ return esc(s.name) + " (" + esc(s.level) + ")"; }).join("  •  ") + "</div>" : "";
+          var langsBlock = d.langs.length ?
+            '<div class="cv-sec-title">ভাষা</div><div class="cv-desc">' +
+            d.langs.map(function(s){ return esc(s.name) + " — " + esc(s.level); }).join("  •  ") + "</div>" : "";
+          return '<div class="cv cv-classic" style="--acc:' + state.color + '"><div class="head">' + head + "</div>" +
+            (d.summary ? '<div class="cv-sec-title">নিজের সম্পর্কে</div><div class="summary">' + esc(d.summary) + "</div>" : "") +
+            expHTML(d) + eduHTML(d) + skillsBlock + langsBlock +
+            (personal.length ? '<div class="cv-sec-title">ব্যক্তিগত তথ্য</div><div class="cv-desc">' + personal.join(" &nbsp;•&nbsp; ") + "</div>" : "") +
+            refHTML(d) + "</div>";
+        }
+        function tplMinimal(d){
+          var parts = [d.phone, d.email, d.address, d.web].filter(Boolean).map(esc);
+          var head =
+            (d.photo ? '<img class="photo" src="' + d.photo + '" alt="ছবি" />'
+                     : '<div class="photo-ph">ছবি</div>') +
+            "<div><h1>" + ph(d.name, "আপনার নাম") + "</h1>" +
+            (d.title ? '<div class="title">' + esc(d.title) + "</div>" : "") +
+            (parts.length ? '<div class="contact-line"><span>' + parts.join("</span><span>") + "</span></div>" : "") + "</div>";
+          var chips = d.skills.length ?
+            '<div class="cv-sec-title">দক্ষতা</div><div class="skill-chips">' +
+            d.skills.map(function(s){ return '<span class="chip">' + esc(s.name) + " <small>· " + esc(s.level) + "</small></span>"; }).join("") + "</div>" : "";
+          var langsBlock = d.langs.length ?
+            '<div class="cv-sec-title">ভাষা</div><div class="cv-desc">' +
+            d.langs.map(function(s){ return esc(s.name) + " — " + esc(s.level); }).join("  •  ") + "</div>" : "";
+          var personal = [];
+          if(d.dob) personal.push("জন্ম তারিখ: " + esc(d.dob));
+          if(d.nat) personal.push("জাতীয়তা: " + esc(d.nat));
+          return '<div class="cv cv-minimal" style="--acc:' + state.color + '"><div class="head">' + head + "</div>" +
+            (d.summary ? '<div class="cv-sec-title">নিজের সম্পর্কে</div><div class="summary">' + esc(d.summary) + "</div>" : "") +
+            expHTML(d) + eduHTML(d) + chips + langsBlock +
+            (personal.length ? '<div class="cv-sec-title">ব্যক্তিগত তথ্য</div><div class="cv-desc">' + personal.join(" &nbsp;•&nbsp; ") + "</div>" : "") +
+            refHTML(d) + "</div>";
+        }
+
+        /* ================= BIODATA ================= */
+        function bioData(){
+          return {
+            name: val("bName"), dob: val("bDob"), age: val("bAge"), height: val("bHeight"),
+            weight: val("bWeight"), blood: val("bBlood"), religion: val("bReligion"),
+            marital: val("bMarital"), nat: val("bNat"), nid: val("bNid"), job: val("bJob"),
+            phone: val("bPhone"), email: val("bEmail"),
+            present: val("bPresent"), permanent: val("bPermanent"),
+            father: val("bFather"), fatherJob: val("bFatherJob"),
+            mother: val("bMother"), motherJob: val("bMotherJob"),
+            siblings: val("bSiblings"), extra: val("bExtra"),
+            photo: state.bioPhoto,
+            edu: state.bioEdu.filter(function(e){ return e.exam || e.inst; })
+          };
+        }
+        function bioRow(k, v, fallback){
+          return '<div class="bio-row"><span class="k">' + esc(k) + '</span><span class="sep">:</span>' +
+            (v ? '<span class="v">' + esc(v) + "</span>"
+                : '<span class="v phv">' + esc(fallback || "") + "</span>") + "</div>";
+        }
+        function tplBio(d){
+          var personal =
+            '<div class="bio-sec">ব্যক্তিগত তথ্য</div><div class="bio-rows">' +
+            bioRow("নাম", d.name, "আপনার নাম") +
+            bioRow("জন্ম তারিখ", d.dob) + bioRow("বয়স", d.age) +
+            bioRow("উচ্চতা", d.height) + bioRow("ওজন", d.weight) +
+            bioRow("রক্তের গ্রুপ", d.blood) + bioRow("ধর্ম", d.religion) +
+            bioRow("বৈবাহিক অবস্থা", d.marital) + bioRow("জাতীয়তা", d.nat) +
+            bioRow("জাতীয় পরিচয়পত্র নং", d.nid) + bioRow("বর্তমান পেশা", d.job) +
+            bioRow("মোবাইল নম্বর", d.phone) + bioRow("ইমেইল", d.email) +
+            bioRow("বর্তমান ঠিকানা", d.present) + bioRow("স্থায়ী ঠিকানা", d.permanent) +
+            "</div>";
+          var family = (d.father || d.mother || d.siblings) ?
+            '<div class="bio-sec">পারিবারিক তথ্য</div><div class="bio-rows" style="max-width:100%">' +
+            bioRow("পিতার নাম", d.father) + bioRow("পিতার পেশা", d.fatherJob) +
+            bioRow("মাতার নাম", d.mother) + bioRow("মাতার পেশা", d.motherJob) +
+            bioRow("ভাই-বোন", d.siblings) + "</div>" : "";
+          var edu = "";
+          if(d.edu.length){
+            edu = '<div class="bio-sec">শিক্ষাগত যোগ্যতা</div>' +
+              '<table class="bio-table"><tr><th>পরীক্ষা</th><th>প্রতিষ্ঠান</th><th>বোর্ড / বিশ্ববিদ্যালয়</th><th>পাসের সাল</th><th>ফলাফল</th></tr>' +
+              d.edu.map(function(e){
+                return "<tr><td>" + esc(e.exam) + "</td><td>" + esc(e.inst) + "</td><td>" + esc(e.board) +
+                  "</td><td>" + esc(e.year) + "</td><td>" + esc(e.result) + "</td></tr>";
+              }).join("") + "</table>";
+          }
+          var extra = "";
+          var exLines = lines(d.extra);
+          if(exLines.length){
+            extra = '<div class="bio-sec">অভিজ্ঞতা ও অন্যান্য তথ্য</div><div class="cv-desc" style="color:#33424f">' +
+              bulletDesc(d.extra) + "</div>";
+          }
+          var decl = '<div class="bio-decl">আমি ঘোষণা করছি যে, উপরে বর্ণিত সকল তথ্য সম্পূর্ণ সত্য ও নির্ভুল। কোনো তথ্য ভুল প্রমাণিত হলে কর্তৃপক্ষ যেকোনো সিদ্ধান্ত নিতে পারবে।</div>';
+          var sign = '<div class="bio-sign"><div class="box"><div class="line">স্বাক্ষর</div>' +
+            (d.name ? '<div class="nm">' + esc(d.name) + "</div>" : "") + "</div></div>";
+          return '<div class="bio" style="--acc:' + state.color + '">' +
+            (d.photo ? '<img class="photo" src="' + d.photo + '" alt="ছবি" />' : '<div class="photo-ph">ছবি</div>') +
+            "<h1>বায়োডাটা</h1>" +
+            '<div class="bio-sub">(জীবন বৃত্তান্ত)</div>' +
+            personal + family + edu + extra + decl + sign + "</div>";
+        }
+
+        /* ================= APPLICATION ================= */
+        var APP_PRESETS = {
+          job: {
+            subject: "চাকরির জন্য আবেদন প্রসঙ্গে।",
+            body: "সবিনয় নিবেদন এই যে, গত ____ তারিখে প্রকাশিত নিয়োগ বিজ্ঞপ্তির সূত্রে জানতে পারলাম যে, আপনার প্রতিষ্ঠানে ____ পদে লোক নিয়োগ করা হবে। আমি উক্ত পদের একজন আগ্রহী প্রার্থী হিসেবে আমার জীবন বৃত্তান্তসহ আবেদন করছি।\n\nআমি ____ সালের ____ পরীক্ষায় ____ বিভাগ/বিষয়ে ____ ফলাফল অর্জন করেছি। আমার শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা উক্ত পদের জন্য উপযুক্ত বলে আমি মনে করি। সুযোগ পেলে আমি নিষ্ঠা ও সততার সাথে আমার দায়িত্ব পালন করব।\n\nঅতএব, মহোদয়ের নিকট আমার আকুল আবেদন, আমাকে উক্ত পদে নিয়োগ দান করে বাধিত করবেন।"
+          },
+          leave: {
+            subject: "ছুটির জন্য আবেদন।",
+            body: "সবিনয় নিবেদন এই যে, আমি আপনার প্রতিষ্ঠানের ____ বিভাগের একজন ____। আগামী ____ তারিখ থেকে ____ তারিখ পর্যন্ত মোট ____ দিন আমার ____ কারণে ছুটির প্রয়োজন।\n\nঅতএব, মহোদয়ের নিকট আমার আকুল আবেদন, উক্ত সময়ের জন্য আমাকে ছুটি মঞ্জুর করে বাধিত করবেন।"
+          },
+          general: { subject: "", body: "" }
+        };
+        function appData(){
+          return {
+            date: val("aDate"), salutation: val("aSalutation"),
+            toTitle: val("aToTitle"), toOrg: val("aToOrg"), toAddr: val("aToAddr"),
+            subject: val("aSubject"), body: val("aBody"),
+            name: val("aName"), addr: val("aAddr"), phone: val("aPhone"), email: val("aEmail")
+          };
+        }
+        function tplApp(d){
+          var paras = String(d.body || "").split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+          var bodyHTML = paras.length
+            ? paras.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("")
+            : '<p><span class="ph">এখানে দরখাস্তের মূল লেখা আসবে…</span></p>';
+          var contact = [];
+          if(d.addr) contact.push(esc(d.addr));
+          if(d.phone) contact.push("মোবাইল: " + esc(d.phone));
+          if(d.email) contact.push("ইমেইল: " + esc(d.email));
+          return '<div class="letter">' +
+            (d.date ? '<p class="date-line">তারিখ: ' + esc(d.date) + "</p>" : "") +
+            '<div class="to-block"><p>বরাবর</p><p>' + ph(d.toTitle, "প্রাপকের পদবী") + "</p>" +
+            (d.toOrg ? "<p>" + esc(d.toOrg) + "</p>" : "") +
+            (d.toAddr ? "<p>" + esc(d.toAddr) + "</p>" : "") + "</div>" +
+            '<p class="subject">বিষয়: <u>' + ph(d.subject, "দরখাস্তের বিষয়") + "</u></p>" +
+            "<p>" + esc(d.salutation || "জনাব") + ",</p>" +
+            '<div class="body">' + bodyHTML + "</div>" +
+            '<div class="closing"><p>বিনীত নিবেদক</p><div class="sign-space"></div>' +
+            '<div class="applicant"><p>' + ph(d.name, "আপনার নাম") + "</p>" +
+            (contact.length ? "<p>" + contact.join("<br />") + "</p>" : "") +
+            "</div></div></div>";
+        }
+
+        /* ================= render + scaling ================= */
+        var MODE_TITLES = { cv: "লাইভ প্রিভিউ — CV", bio: "লাইভ প্রিভিউ — বায়োডাটা", app: "লাইভ প্রিভিউ — দরখাস্ত" };
+        function render(){
+          if(state.mode === "bio") sheet.innerHTML = tplBio(bioData());
+          else if(state.mode === "app") sheet.innerHTML = tplApp(appData());
+          else {
+            var d = cvData();
+            sheet.innerHTML = state.template === "classic" ? tplClassic(d) :
+              state.template === "minimal" ? tplMinimal(d) : tplModern(d);
+          }
+          fit();
+        }
+        function fit(){
+          var w = scaler.clientWidth;
+          if(!w) return;
+          var scale = Math.min(1, w / 794);
+          sheet.style.transform = "scale(" + scale + ")";
+          var h = Math.max(sheet.scrollHeight, 1123);
+          scaler.style.width = (794 * scale) + "px";
+          scaler.style.height = (h * scale) + "px";
+        }
+        window.addEventListener("resize", fit);
+
+        /* ================= mode switching ================= */
+        function setMode(mode){
+          state.mode = mode;
+          document.querySelectorAll(".mode-tab").forEach(function(b){
+            b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+          });
+          $("formCv").hidden = mode !== "cv";
+          $("formBio").hidden = mode !== "bio";
+          $("formApp").hidden = mode !== "app";
+          $("designGroup").style.display = mode === "cv" ? "" : "none";
+          $("colorGroup").style.display = mode === "app" ? "none" : "";
+          $("previewTitle").textContent = MODE_TITLES[mode];
+          setStatus("");
+          render();
+        }
+        document.querySelectorAll(".mode-tab").forEach(function(b){
+          b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+        });
+
+        /* ================= static bindings ================= */
+        ["fName","fTitle","fEmail","fPhone","fAddress","fWeb","fDob","fNat","fSummary","fRefName","fRefInfo",
+         "bName","bDob","bAge","bHeight","bWeight","bBlood","bReligion","bMarital","bNat","bNid","bJob","bPhone","bEmail",
+         "bPresent","bPermanent","bFather","bFatherJob","bMother","bMotherJob","bSiblings","bExtra",
+         "aDate","aSalutation","aToTitle","aToOrg","aToAddr","aSubject","aBody","aName","aAddr","aPhone","aEmail"]
+          .forEach(function(id){
+            var el = $(id);
+            if(el){ el.addEventListener("input", render); el.addEventListener("change", render); }
+          });
+
+        $("addExp").addEventListener("click", function(){ state.exp.push({ role:"", org:"", period:"", desc:"" }); buildForms(); render(); });
+        $("addEdu").addEventListener("click", function(){ state.edu.push({ degree:"", inst:"", period:"", result:"" }); buildForms(); render(); });
+        $("addBioEdu").addEventListener("click", function(){ state.bioEdu.push({ exam:"", inst:"", board:"", year:"", result:"" }); buildForms(); render(); });
+        $("addSkill").addEventListener("click", function(){ state.skills.push({ name:"", level:"দক্ষ" }); buildForms(); render(); });
+        $("addLang").addEventListener("click", function(){ state.langs.push({ name:"", level:"ভালো" }); buildForms(); render(); });
+
+        /* application type presets */
+        $("aType").addEventListener("change", function(){
+          var p = APP_PRESETS[$("aType").value] || APP_PRESETS.general;
+          $("aSubject").value = p.subject;
+          $("aBody").value = p.body;
+          render();
+        });
+
+        /* ================= photos ================= */
+        function wirePhoto(inputId, thumbId, removeId, key){
+          $(inputId).addEventListener("change", function(ev){
+            var file = ev.target.files && ev.target.files[0];
+            if(!file) return;
+            var reader = new FileReader();
+            reader.onload = function(){
+              state[key] = String(reader.result);
+              $(thumbId).innerHTML = '<img src="' + state[key] + '" alt="আপনার ছবি" />';
+              $(removeId).hidden = false;
+              render();
+            };
+            reader.readAsDataURL(file);
+          });
+          $(removeId).addEventListener("click", function(){
+            state[key] = "";
+            $(inputId).value = "";
+            $(thumbId).textContent = "ছবি নেই";
+            $(removeId).hidden = true;
+            render();
+          });
+        }
+        wirePhoto("photoInput", "photoThumb", "photoRemove", "photo");
+        wirePhoto("bioPhotoInput", "bioPhotoThumb", "bioPhotoRemove", "bioPhoto");
+        function clearPhoto(thumbId, removeId, inputId){
+          $(thumbId).textContent = "ছবি নেই";
+          $(removeId).hidden = true;
+          $(inputId).value = "";
+        }
+
+        /* ================= template + color ================= */
+        document.querySelectorAll(".tpl-btn").forEach(function(b){
+          b.addEventListener("click", function(){
+            document.querySelectorAll(".tpl-btn").forEach(function(x){ x.classList.remove("active"); });
+            b.classList.add("active");
+            state.template = b.getAttribute("data-tpl");
+            render();
+          });
+        });
+        document.querySelectorAll(".swatch").forEach(function(b){
+          b.addEventListener("click", function(){
+            document.querySelectorAll(".swatch").forEach(function(x){ x.classList.remove("active"); });
+            b.classList.add("active");
+            state.color = b.getAttribute("data-color");
+            render();
+          });
+        });
+
+        /* ================= mobile tabs ================= */
+        function showTab(which){
+          $("tabForm").classList.toggle("active", which === "form");
+          $("tabPreview").classList.toggle("active", which === "preview");
+          $("colForm").classList.toggle("show", which === "form");
+          $("colPreview").classList.toggle("show", which === "preview");
+          if(which === "preview"){ render(); window.scrollTo({ top:0, behavior:"smooth" }); }
+        }
+        $("tabForm").addEventListener("click", function(){ showTab("form"); });
+        $("tabPreview").addEventListener("click", function(){ showTab("preview"); });
+
+        /* ================= sample + clear (per mode) ================= */
+        function setF(id, v){ $(id).value = v; }
+        function sampleCv(){
+          setF("fName", "মোঃ তানভীর হাসান"); setF("fTitle", "সেলস এক্সিকিউটিভ");
+          setF("fEmail", "tanvir.hasan@example.com"); setF("fPhone", "01712-345678");
+          setF("fAddress", "মিরপুর, ঢাকা"); setF("fWeb", "");
+          setF("fDob", "১৫ জানুয়ারি ১৯৯৭"); setF("fNat", "বাংলাদেশি");
+          setF("fSummary", "৪ বছরের অভিজ্ঞতাসম্পন্ন সেলস এক্সিকিউটিভ। খুচরা ও কর্পোরেট বিক্রয়ে ধারাবাহিকভাবে টার্গেট অর্জনের রেকর্ড রয়েছে। গ্রাহক সম্পর্ক গড়ে তোলা, নতুন বাজার খোঁজা এবং টিমের সাথে কাজ করায় দক্ষ।");
+          setF("fRefName", ""); setF("fRefInfo", "");
+          state.exp = [
+            { role:"সিনিয়র সেলস এক্সিকিউটিভ", org:"এবিসি ট্রেডিং লিমিটেড, ঢাকা", period:"২০২২ — বর্তমান",
+              desc:"মাসিক বিক্রয় টার্গেট গড়ে ১১০% অর্জন\n৪০+ নিয়মিত কর্পোরেট গ্রাহকের পোর্টফোলিও পরিচালনা\nনতুন ৩টি বিক্রয় এলাকায় বাজার সম্প্রসারণ" },
+            { role:"সেলস অফিসার", org:"রহিম অ্যান্ড সন্স ডিস্ট্রিবিউশন", period:"২০২০ — ২০২২",
+              desc:"দৈনিক ২৫+ দোকান ভিজিট ও অর্ডার সংগ্রহ\nবকেয়া আদায়ে ৯৫% সাফল্যের হার" }
+          ];
+          state.edu = [
+            { degree:"বি.বি.এ (মার্কেটিং)", inst:"ঢাকা কলেজ, জাতীয় বিশ্ববিদ্যালয়", period:"২০১৬ — ২০২০", result:"CGPA 3.42 / 4.00" },
+            { degree:"এইচ.এস.সি (ব্যবসায় শিক্ষা)", inst:"সরকারি তিতুমীর কলেজ", period:"২০১৪ — ২০১৬", result:"GPA 4.50 / 5.00" }
+          ];
+          state.skills = [
+            { name:"বিক্রয় ও আলোচনা (Negotiation)", level:"বিশেষজ্ঞ" },
+            { name:"MS Excel", level:"দক্ষ" },
+            { name:"গ্রাহক সেবা", level:"বিশেষজ্ঞ" },
+            { name:"Facebook Page পরিচালনা", level:"মাঝারি" }
+          ];
+          state.langs = [
+            { name:"বাংলা", level:"মাতৃভাষা" }, { name:"ইংরেজি", level:"ভালো" }, { name:"হিন্দি", level:"মাঝারি" }
+          ];
+        }
+        function clearCv(){
+          ["fName","fTitle","fEmail","fPhone","fAddress","fWeb","fDob","fNat","fSummary","fRefName","fRefInfo"]
+            .forEach(function(id){ $(id).value = ""; });
+          state.exp = [ { role:"", org:"", period:"", desc:"" } ];
+          state.edu = [ { degree:"", inst:"", period:"", result:"" } ];
+          state.skills = [ { name:"", level:"দক্ষ" } ];
+          state.langs = [ { name:"বাংলা", level:"মাতৃভাষা" }, { name:"ইংরেজি", level:"ভালো" } ];
+          state.photo = ""; clearPhoto("photoThumb", "photoRemove", "photoInput");
+        }
+        function sampleBio(){
+          setF("bName", "মোঃ সাকিব হোসেন"); setF("bDob", "০৫ জুন ১৯৯৯"); setF("bAge", "২৬ বছর");
+          setF("bHeight", "৫ ফুট ৭ ইঞ্চি"); setF("bWeight", "৬৫ কেজি"); setF("bBlood", "B+");
+          setF("bReligion", "ইসলাম"); setF("bMarital", "অবিবাহিত"); setF("bNat", "বাংলাদেশি");
+          setF("bNid", ""); setF("bJob", "হিসাবরক্ষক"); setF("bPhone", "01812-345678");
+          setF("bEmail", "sakib.hossain@example.com");
+          setF("bPresent", "বাসা ১২, রোড ৫, মিরপুর-১০, ঢাকা-১২১৬");
+          setF("bPermanent", "গ্রাম: চরভদ্রাসন, ডাকঘর: চরভদ্রাসন, উপজেলা: চরভদ্রাসন, জেলা: ফরিদপুর");
+          setF("bFather", "মোঃ আব্দুল করিম"); setF("bFatherJob", "ব্যবসায়ী");
+          setF("bMother", "মোসাঃ রহিমা বেগম"); setF("bMotherJob", "গৃহিণী");
+          setF("bSiblings", "১ ভাই, ১ বোন (বোন বিবাহিত)");
+          setF("bExtra", "২ বছরের হিসাবরক্ষণের অভিজ্ঞতা (ট্যালি ও MS Excel)\nকম্পিউটার প্রশিক্ষণ: অফিস অ্যাপ্লিকেশন কোর্স সম্পন্ন");
+          state.bioEdu = [
+            { exam:"বি.কম (সম্মান)", inst:"সরকারি রাজেন্দ্র কলেজ, ফরিদপুর", board:"জাতীয় বিশ্ববিদ্যালয়", year:"২০২১", result:"CGPA 3.30 / 4.00" },
+            { exam:"এইচ.এস.সি", inst:"সরকারি রাজেন্দ্র কলেজ, ফরিদপুর", board:"ঢাকা বোর্ড", year:"২০১৭", result:"GPA 4.67 / 5.00" },
+            { exam:"এস.এস.সি", inst:"চরভদ্রাসন উচ্চ বিদ্যালয়", board:"ঢাকা বোর্ড", year:"২০১৫", result:"GPA 5.00 / 5.00" }
+          ];
+        }
+        function clearBio(){
+          ["bName","bDob","bAge","bHeight","bWeight","bBlood","bReligion","bMarital","bNat","bNid","bJob","bPhone","bEmail",
+           "bPresent","bPermanent","bFather","bFatherJob","bMother","bMotherJob","bSiblings","bExtra"]
+            .forEach(function(id){ $(id).value = ""; });
+          state.bioEdu = [ { exam:"", inst:"", board:"", year:"", result:"" } ];
+          state.bioPhoto = ""; clearPhoto("bioPhotoThumb", "bioPhotoRemove", "bioPhotoInput");
+        }
+        function sampleApp(){
+          $("aType").value = "job";
+          setF("aDate", "০৭ ডিসেম্বর ২০২৬"); setF("aSalutation", "জনাব");
+          setF("aToTitle", "ব্যবস্থাপনা পরিচালক"); setF("aToOrg", "এবিসি ট্রেডিং লিমিটেড"); setF("aToAddr", "গুলশান-১, ঢাকা-১২১২");
+          setF("aSubject", APP_PRESETS.job.subject); setF("aBody", APP_PRESETS.job.body);
+          setF("aName", "মোঃ তানভীর হাসান"); setF("aAddr", "মিরপুর-১০, ঢাকা-১২১৬");
+          setF("aPhone", "01712-345678"); setF("aEmail", "tanvir.hasan@example.com");
+        }
+        function clearApp(){
+          ["aDate","aToTitle","aToOrg","aToAddr","aSubject","aBody","aName","aAddr","aPhone","aEmail"]
+            .forEach(function(id){ $(id).value = ""; });
+        }
+        $("btnSample").addEventListener("click", function(){
+          if(state.mode === "bio") sampleBio();
+          else if(state.mode === "app") sampleApp();
+          else sampleCv();
+          buildForms(); render();
+          setStatus("নমুনা তথ্য বসানো হয়েছে — এখন নিজের তথ্য দিয়ে বদলে নিন।");
+          if(window.innerWidth <= 900) showTab("preview");
+        });
+        $("btnClear").addEventListener("click", function(){
+          if(state.mode === "bio") clearBio();
+          else if(state.mode === "app") clearApp();
+          else clearCv();
+          buildForms(); render();
+          setStatus("সব তথ্য মুছে ফেলা হয়েছে।");
+        });
+
+        /* ================= payment gate =================
+           কোড ফরম্যাট (১২ ডিজিট): প্রথম ৪ = কোড বানানোর সময় দিনের মিনিট (0000–1439),
+           পরের ৩ = মেয়াদ মিনিটে, পরের ৩ = র‍্যান্ডম, শেষ ২ = চেকসাম =
+           (প্রথম ১০ ডিজিটের যোগফল × 7 + 11) mod 100।
+           মেয়াদ কোড অনুযায়ী বদলায়, মধ্যরাত পেরিয়ে গেলেও হিসাব ঠিক থাকে,
+           আর এক ডিভাইসে একটা কোড একবারই চলে। */
+        var payModal = $("payModal"), payCodeInput = $("payCode"), payError = $("payError");
+        var USED_KEY = "docMakerUsedCodesV1";
+        var usedCodes = {};
+        try {
+          var savedCodes = JSON.parse(localStorage.getItem(USED_KEY) || "{}");
+          var cutoff = Date.now() - 48 * 3600 * 1000;
+          Object.keys(savedCodes).forEach(function(c){ if(savedCodes[c] > cutoff) usedCodes[c] = savedCodes[c]; });
+        } catch(e){ usedCodes = {}; }
+        function markCodeUsed(code){
+          usedCodes[code] = Date.now();
+          try { localStorage.setItem(USED_KEY, JSON.stringify(usedCodes)); } catch(e){}
+        }
+        function payErrorMsg(msg){
+          if(!msg){ payError.hidden = true; payError.textContent = ""; return; }
+          payError.hidden = false; payError.textContent = msg;
+        }
+        function openPay(){
+          payErrorMsg("");
+          payModal.hidden = false;
+          document.body.style.overflow = "hidden";
+          setTimeout(function(){ payCodeInput.focus(); }, 60);
+        }
+        function closePay(){
+          payModal.hidden = true;
+          document.body.style.overflow = "";
+        }
+        function toEnDigits(s){
+          return String(s == null ? "" : s).replace(/[০-৯]/g, function(ch){
+            return "০১২৩৪৫৬৭৮৯".indexOf(ch);
+          });
+        }
+        function codeChecksum(first10){
+          var sum = 0;
+          for(var i = 0; i < 10; i++) sum += first10.charCodeAt(i) - 48;
+          return (sum * 7 + 11) % 100;
+        }
+        function validateCode(raw){
+          var code = toEnDigits(raw).replace(/\s+/g, "");
+          if(!/^\d{12}$/.test(code))
+            return "কোডটি ঠিকমতো লেখা হয়নি — WhatsApp এ পাওয়া ১২ ডিজিটের কোডটি হুবহু লিখুন।";
+          var expected = codeChecksum(code.slice(0, 10));
+          var given = parseInt(code.slice(10, 12), 10);
+          if(expected !== given)
+            return "কোডটি সঠিক নয়। ডিজিটগুলো মিলিয়ে আবার লিখুন — তবু না মিললে WhatsApp এ জানান।";
+          var madeMin = parseInt(code.slice(0, 4), 10);
+          var validMin = parseInt(code.slice(4, 7), 10);
+          if(madeMin > 1439 || validMin < 1)
+            return "কোডটি সঠিক নয়। WhatsApp এ পাওয়া কোডটি হুবহু লিখুন।";
+          if(usedCodes[code])
+            return "এই কোডটি এই ডিভাইসে ইতিমধ্যে ব্যবহার হয়ে গেছে। প্রতিটি কোড মাত্র একবারই চলে — আবার ডাউনলোড করতে নতুন কোড লাগবে।";
+          var now = new Date();
+          var nowMin = now.getHours() * 60 + now.getMinutes();
+          var diff = (nowMin - madeMin + 1440) % 1440;
+          if(diff >= validMin)
+            return "কোডটির মেয়াদ শেষ হয়ে গেছে — কোডের মেয়াদ সীমিত সময়ের জন্যই থাকে। নতুন কোডের জন্য WhatsApp এ মেসেজ করুন।";
+          return "";
+        }
+        $("btnPdf").addEventListener("click", openPay);
+        $("payClose").addEventListener("click", closePay);
+        payModal.addEventListener("click", function(ev){ if(ev.target === payModal) closePay(); });
+        document.addEventListener("keydown", function(ev){
+          if(ev.key === "Escape" && !payModal.hidden) closePay();
+        });
+        payCodeInput.addEventListener("input", function(){ payErrorMsg(""); });
+        payCodeInput.addEventListener("keydown", function(ev){
+          if(ev.key === "Enter"){ ev.preventDefault(); $("btnVerifyCode").click(); }
+        });
+        $("btnCopyBkash").addEventListener("click", function(){
+          var btn = this;
+          function done(){
+            btn.textContent = "কপি হয়েছে ✓";
+            setTimeout(function(){ btn.textContent = "নম্বর কপি করুন"; }, 1800);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText("01892773889").then(done, done);
+          } else { done(); }
+        });
+        $("btnVerifyCode").addEventListener("click", function(){
+          var code = toEnDigits(payCodeInput.value).replace(/\s+/g, "");
+          var err = validateCode(code);
+          if(err){ payErrorMsg(err); payCodeInput.focus(); return; }
+          markCodeUsed(code);
+          payCodeInput.value = "";
+          closePay();
+          downloadPdf();
+        });
+
+        /* ================= PDF ================= */
+        function downloadPdf(){
+          if(typeof html2pdf === "undefined"){
+            setStatus("PDF তৈরির টুল লোড হয়নি — ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।");
+            return;
+          }
+          setStatus("PDF তৈরি হচ্ছে, একটু অপেক্ষা করুন…");
+          var nm = state.mode === "bio" ? (val("bName") || "Biodata") :
+                   state.mode === "app" ? (val("aName") || "Application") :
+                   (val("fName") || "My_CV");
+          var suffix = state.mode === "bio" ? "_Biodata" : state.mode === "app" ? "_Application" : "_CV";
+          var fname = nm.replace(/[^\w\u0980-\u09FF-]+/g, "_") + suffix + ".pdf";
+          var cloneWrap = document.createElement("div");
+          cloneWrap.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;background:#fff;";
+          var clone = sheet.cloneNode(true);
+          clone.removeAttribute("id");
+          clone.style.transform = "none";
+          clone.style.position = "static";
+          clone.style.boxShadow = "none";
+          cloneWrap.appendChild(clone);
+          document.body.appendChild(cloneWrap);
+          html2pdf().set({
+            margin: 0,
+            filename: fname,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+            pagebreak: { mode: ["css", "legacy"] }
+          }).from(clone).save().then(function(){
+            document.body.removeChild(cloneWrap);
+            setStatus("PDF ডাউনলোড হয়েছে। ডাউনলোড ফোল্ডারে দেখুন।");
+          }).catch(function(){
+            document.body.removeChild(cloneWrap);
+            setStatus("PDF তৈরি করা যায়নি — আবার চেষ্টা করুন।");
+          });
+        }
+
+        /* ================= init ================= */
+        /* দরখাস্তের ডিফল্ট খসড়া (চাকরির আবেদন) */
+        $("aSubject").value = APP_PRESETS.job.subject;
+        $("aBody").value = APP_PRESETS.job.body;
+        buildForms();
+        setMode("cv");
+        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fit); }
+        setTimeout(fit, 300);
+      })();
+    </script>
+  </body>
+</html>
